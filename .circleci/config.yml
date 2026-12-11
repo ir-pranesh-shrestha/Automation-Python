@@ -2,13 +2,8 @@
 # CircleCI port of the "NEW ANOMALY TEST" GitHub Actions workflow.
 version: 2.1
 
-# GitHub's workflow_dispatch = manual trigger.
-# In CircleCI: Project -> "Trigger Pipeline" -> add parameter run_anomaly_test = true
-# (or trigger via API). Pushes alone won't run it.
-parameters:
-  run_anomaly_test:
-    type: boolean
-    default: false
+# Runs only when triggered manually (Trigger Pipeline / API) or by the
+# pipeline's configured triggers (currently: PR opened) - like workflow_dispatch.
 
 jobs:
   python-application-build:
@@ -119,7 +114,6 @@ jobs:
 
 workflows:
   new-anomaly-test:
-    when: << pipeline.parameters.run_anomaly_test >>
     jobs:
       - python-application-build:
           context: invisirisk   # context holding IR_TOKEN
