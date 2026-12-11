@@ -115,5 +115,4 @@ jobs:
 workflows:
   new-anomaly-test:
     jobs:
-      - python-application-build:
-          context: invisirisk   # context holding IR_TOKEN
+      - python-application-build
