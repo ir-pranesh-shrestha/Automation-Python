@@ -16,7 +16,7 @@ jobs:
       - name: Setup PSE
         run: |
               set -euo pipefail
-              curl -sSf -H "x-api-key: ${IR_API_KEY_DEV_ANOMALY}" \
+              curl -sSf -H "x-api-key: ${IR_TOKEN}" \
                 "https://app.dev.invisirisk.com/ingestionapi/v1/pse/bootstrap" | bash
         
               # Persist whatever ir_envs sets/changes into later steps
